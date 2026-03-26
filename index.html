@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>今日廢話</title>
+    <style>
+        /* --- 1. CSS 設計：Apple 極簡風格 --- */
+        :root {
+            --bg-color: #F5F5F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1D1D1F;
+            --text-secondary: #86868B;
+            --btn-bg: #1D1D1F;
+            --btn-hover: #333336;
+            --birthday-color: #FF2D55; /* 生日驚喜的桃紅色 */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "PingFang TC", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 380px;
+            background: var(--card-bg);
+            padding: 50px 30px;
+            border-radius: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .quote-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .quote {
+            font-size: 21px;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--text-main);
+            transition: opacity 0.3s ease;
+        }
+
+        .btn {
+            background-color: var(--btn-bg);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 980px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- 驚喜觸發後的樣式變化 --- */
+        .is-birthday {
+            border: 2px solid var(--birthday-color);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 45, 85, 0.15);
+        }
+
+        .is-birthday .title { color: var(--birthday-color); }
+        .is-birthday .quote { color: var(--birthday-color); font-weight: 700; font-size: 26px; }
+        .is-birthday .btn { display: none; } /* 隱藏按鈕 */
+
+        .fade-out { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="title" id="pageTitle">今日廢話</div>
+        <div class="quote-container">
+            <div class="quote" id="quoteText">加載中...</div>
+        </div>
+        <button class="btn" id="changeBtn">換一換</button>
+    </div>
+
+    <script>
+        /* --- 2. JavaScript 邏輯：廢話與驚喜 --- */
+        const quotes = [
+            "聽君一席話，如聽一席話。", "每當我呼吸一次，就過了一秒鐘。", "如果你睡不著，那一定是因為你沒睡著。",
+            "越是好吃的東西，就越好吃。", "當你肚子餓的時候，只要吃飽了就不餓了。", "只要你不尷尬，尷尬的就是別人。",
+            "我上次這麼無語的時候，還是在上次。", "當你睜開眼睛的時候，你就看不見黑暗了。", "想要減肥成功，首先你要開始減肥。",
+            "不要看輕自己，因為你本來就不是很重。", "廢話文學的真諦，就是廢話。", "今天是今天的明天，是昨天的昨天。"
+        ];
+
+        const card = document.getElementById('mainCard');
+        const title = document.getElementById('pageTitle');
+        const text = document.getElementById('quoteText');
+        const btn = document.getElementById('changeBtn');
+
+        let count = 0;
+        let lastIdx = -1;
+
+        function update() {
+            count++;
+            text.classList.add('fade-out');
+
+            setTimeout(() => {
+                if (count >= 5) {
+                    title.textContent = "來自朋友的祝福";
+                    text.textContent = "Karen 生日快樂😘";
+                    card.classList.add('is-birthday');
+                } else {
+                    let idx;
+                    do { idx = Math.floor(Math.random() * quotes.length); } while (idx === lastIdx);
+                    lastIdx = idx;
+                    text.textContent = quotes[idx];
+                }
+                text.classList.remove('fade-out');
+            }, 300);
+        }
+
+        btn.addEventListener('click', update);
+        window.onload = () => { text.textContent = quotes[Math.floor(Math.random() * quotes.length)]; };
+    </script>
+</body>
+</html>
